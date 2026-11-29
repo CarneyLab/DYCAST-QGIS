@@ -75,7 +75,7 @@ From the QGIS menu bar, click on Plugins > Dycast > Open DYCAST
 * For **dengue**, first run Set 1 (min; per Carney 2010; in review). If no or low risk is detected, run Set 2 (max). (for other parameters, publications, and test data: https://github.com/CarneyLab/DYCAST)
 
 
-  | Parameter | Set 1 (min) | Set 2 (max) |
+| Parameter | Set 1 (min) | Set 2 (max) |
 | :--- | :--- | :--- |
 | **Spatial domain** | 600 meters | 800 meters |
 | **Temporal domain** | 28 days | 28 days |
