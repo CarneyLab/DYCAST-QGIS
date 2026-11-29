@@ -29,7 +29,32 @@ From the QGIS menu bar, click on Plugins > Dycast > Open DYCAST
 
 5). Setup: from the DYCAST plugin window, run the setup by clicking Settings > enter your PostgreSQL credentials (the defaults are already filled in) > Create database.
 
-6). **Import cases**: enter the SRID of cases, import the .tsv file, then click Import and wait until successfully completed.
+6). **Import cases**: enter the SRID of your geocoded cases, select the .tsv file, click **Import** and wait until operation successfully completes.
+
+* **Geocoding prerequisite**: street addresses must first be **geocoded** in QGIS or geocoding service before importing.
+
+* SRID: Spatial Reference System Identifier (defines the coordinate system and map projection). Use **4326** (WGS 84) for standard GPS latitude/longitude geocoded data.
+
+* **Case data format requirements:**
+
+(\t)1. File extension: must end in **.tsv** (tab-separated values). If your spreadsheet is in another format (.xlsx, .csv, Google Sheets), export via **Save As > Tab-delimited Text (.txt)**, then manually rename the file extension from .txt to **.tsv**.
+
+2. **Delimiter**: columns must be separated by single tabs (\t), not commas or spaces.
+
+3. **No header row**: do not include column names in row 1 (the column labels shown below are for reference only).
+
+4. **Column layout**: use one of these two formats:
+
+Option A. 4-column latitude/longitude or X/Y format (most common):
+
+[1. case ID	2. onset date		3. latitude or Y	4. longitude or X]	
+####	YYYY-MM-DD	##.######		-##.######
+
+Option B. 3-column EWKB geometry format (Extended Well-Known Binary):
+
+[1. case ID	2. onset date		3. ewkb_geometry_hex]
+####	YYYY-MM-DD	###############...
+
 
 7). **Parameters**: enter parameters for the procedure and spatial extents, then click Generate and wait until successfully completed.
 
