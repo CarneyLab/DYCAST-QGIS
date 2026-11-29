@@ -37,7 +37,7 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 
 6). **Import cases**: enter the SRID of your geocoded cases, select the .tsv file, click **Import** and wait until operation successfully completes.
 
-* **Geocoding prerequisite**: street addresses must first be **geocoded** in QGIS or geocoding service before importing.
+* **Geocoding prerequisite**: street addresses must first be **geocoded** in QGIS or a geocoding service before importing.
 
 * SRID: Spatial Reference System Identifier (defines the coordinate system and map projection). Use **4326** (WGS 84) for standard GPS latitude/longitude geocoded data.
 
