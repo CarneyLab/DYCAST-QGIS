@@ -1,7 +1,7 @@
 # DYCAST plugin for QGIS
 
-* For additional information see www.DYCAST.org
 * This is a plugin for running the [DYCAST](https://github.com/CarneyLab/DYCAST) application in QGIS
+* For additional information see www.DYCAST.org
 <br>
 
 ## Installation steps
