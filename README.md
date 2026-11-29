@@ -84,9 +84,10 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 
   * **Spatial extents**: e.g., Tampa, FL (Hillsborough County):
 
+
   | Parameter | Value |
   | :--- | :--- |
-  | **SRID of extent** | 3857 |  (differs from above; aligns with OpenStreetMap in QGIS)
+  | **SRID of extent** | 3857 (differs from above; aligns with OpenStreetMap in QGIS) |
   | **Extent West** | -9200556 |
   | **Extent North** | 3271687 |
   | **Extent East** | -9133764 |
