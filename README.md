@@ -88,8 +88,6 @@ Temporal domain	28 days	28 days
 Close in space	100 meters	200 meters
 Close in time	4 days	4 days
 Case threshold	10 cases	5 cases
-<img width="468" height="312" alt="image" src="https://github.com/user-attachments/assets/196c4bab-1ef4-4adf-abc8-2f1ba295b610" />
-
 
 <br>
 
