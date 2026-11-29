@@ -70,42 +70,28 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 
 * For **dengue**, first run Set 1 (min; per Carney 2010; in review). If no or low risk is detected, run Set 2 (max). (for other parameters, publications, and test data: https://github.com/CarneyLab/DYCAST)
 
-
-<table>
-  <tr>
-    <td><strong>SRID of extent</strong></td>
-    <td><code>3857</code> (differs from above; aligns with OpenStreetMap in QGIS)</td>
-  </tr>
-  <tr>
-    <td><strong>Extent West</strong></td>
-    <td><code>-9200556</code></td>
-  </tr>
-  <tr>
-    <td><strong>Extent North</strong></td>
-    <td><code>3271687</code></td>
-  </tr>
-  <tr>
-    <td><strong>Extent East</strong></td>
-    <td><code>-9133764</code></td>
-  </tr>
-  <tr>
-    <td><strong>Extent South</strong></td>
-    <td><code>3203661</code></td>
-  </tr>
-</table>
-
-
+  ```text
+  Parameter          Set 1 (min)    Set 2 (max)
+  ----------------------------------------------
+  Spatial domain     600 meters     800 meters
+  Temporal domain    28 days        28 days
+  Close in space     100 meters     200 meters
+  Close in time      4 days         4 days
+  Case threshold     10             5
+  ```
+  
 <br>
 
   * **Spatial extents**: e.g., Tampa, FL (Hillsborough County):
 
-  | | |
-  | :--- | :--- |
-  | **SRID of extent** | `3857` (differs from above; aligns with OpenStreetMap in QGIS) |
-  | **Extent West** | `-9200556` |
-  | **Extent North** | `3271687` |
-  | **Extent East** | `-9133764` |
-  | **Extent South** | `3203661` |
+| | |
+| :--- | :--- |
+| **SRID of extent** | `3857` (differs from above; aligns with OpenStreetMap in QGIS) |
+| **Extent West** | `-9200556` |
+| **Extent North** | `3271687` |
+| **Extent East** | `-9133764` |
+| **Extent South** | `3203661` |
+
 
 
 
