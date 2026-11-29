@@ -3,11 +3,9 @@
 * This is a plugin for running the [DYCAST](https://github.com/CarneyLab/DYCAST) application in QGIS
 * For additional information see www.DYCAST.org
 <br>
-
-
+<br>
 ## Installation steps
-
-
+<br>
 1). Install **PostgreSQL** and **PostGIS**
 
 * For **Mac**, you can download the **Postgres.app** bundled with **PostgreSQL / PostGIS** : https://postgresapp.com/downloads.html. Otherwise:
@@ -15,8 +13,7 @@
 * Plugin supports at least PostGIS 2.3*-3.01: http://postgis.net/install/, http://download.osgeo.org/postgis/windows/pg96/archive/
 
   (*Note: if PostGIS 2.3 yields <i>"ERROR: could not load library "C:/Program Files/PostgreSQL/9.6/lib/rtpostgis-2.3.dll": The specified module could not be found"</i>, then copy-paste files "libeay32.dll" and "ssleay32.dll" from the folder "bin/postgisgui" to "bin")
-
-
+<br>
 2). Install **QGIS**, the open-source cross-platform GIS software. Note that this must be no later than **version 3.22 (Mac) or 3.34 (Windows)**; versions 3.44 and 4+ are not compatible (_3.16 was used during development, 3.22.0 was most recently tested_): https://qgis.org/downloads-list
 
 
