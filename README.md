@@ -65,6 +65,7 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 
 
 <br>
+<br>
 
 7). **Parameters**: enter the model parameters and spatial extents, then click **Generate** and wait until risk generation successfully completes.
 
