@@ -3,11 +3,8 @@
 * This is a plugin for running the [DYCAST](https://github.com/CarneyLab/DYCAST) application in QGIS
 * For additional information see www.DYCAST.org
 
-<br>
 
 ## Installation steps
-
-<br>
 
 1). Install **PostgreSQL** and **PostGIS**
 
@@ -60,13 +57,13 @@ From the QGIS menu bar, click on Plugins > Dycast > Open DYCAST
 
     Option A. 4-column latitude/longitude or X/Y format (most common):
 
-        [1. case ID	2. onset date		3. latitude or Y	4. longitude or X]	
-        ####	YYYY-MM-DD	##.######		-##.######
+        1. case ID	  2. onset date		3. latitude or Y	4. longitude or X
+        ####	      YYYY-MM-DD	      ##.######		      -##.######
 
     Option B. 3-column EWKB geometry format (Extended Well-Known Binary):
 
-        [1. case ID	2. onset date		3. ewkb_geometry_hex]
-        ####	YYYY-MM-DD	###############...
+        1. case ID	  2. onset date		3. ewkb_geometry_hex
+        ####	      YYYY-MM-DD	      ###############...
 
 <br>
 
