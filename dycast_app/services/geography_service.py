@@ -11,7 +11,6 @@ from services import config_service
 
 CONFIG = config_service.get_config()
 
- 
 
 def get_point_from_lat_long(lat, lon, projection):
     return WKTElement("POINT({0} {1})".format(lon, lat), srid=projection)
@@ -47,10 +46,9 @@ def generate_grid(dycast_parameters):
 
     system_srid = CONFIG.get("system_srid")
 
-    # Set up projections
-    projection_user_defined = pyproj.Proj(init="epsg:%s" % srid_of_extent)
-    projection_metric = pyproj.Proj(init='epsg:3857')  # metric; same as EPSG:900913
-    projection_system_default = pyproj.Proj(init="epsg:%s" % system_srid)
+    # Set up projections using fast pyproj 3 Transformer
+    to_metric = pyproj.Transformer.from_crs(f"EPSG:{srid_of_extent}", "EPSG:3857", always_xy=True)
+    to_system = pyproj.Transformer.from_crs("EPSG:3857", f"EPSG:{system_srid}", always_xy=True)
 
     # Create corners of rectangle to be transformed to a grid
     north_west = shapely.geometry.Point((extent_min_x, extent_min_y))
@@ -58,10 +56,9 @@ def generate_grid(dycast_parameters):
 
     stepsize = 100  # 100 meter grid step size
 
-    # Project corners to target projection
     # Transform NW and SE points to 3857
-    start = pyproj.transform(projection_user_defined, projection_metric, north_west.x, north_west.y)
-    end = pyproj.transform(projection_user_defined, projection_metric, south_east.x, south_east.y)
+    start = to_metric.transform(north_west.x, north_west.y)
+    end = to_metric.transform(south_east.x, south_east.y)
 
     # Iterate over 2D area
     gridpoints = []
@@ -70,7 +67,7 @@ def generate_grid(dycast_parameters):
     while x < end[0]:
         y = start[1]
         while y > end[1]:
-            new_x, new_y = pyproj.transform(projection_metric, projection_system_default, x, y)
+            new_x, new_y = to_system.transform(x, y)
             point = get_point_from_lat_long(new_y, new_x, system_srid)
             gridpoints.append(point)
             y -= stepsize
