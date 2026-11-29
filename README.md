@@ -30,12 +30,11 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 
 <br>
 
-4). Run the plugin  
-From the QGIS menu bar, click on Plugins > Dycast > Open DYCAST  
+4). Run the plugin: from the QGIS menu bar, click on Plugins > Dycast > Open DYCAST  
 
 <br>
 
-5). Setup: from the DYCAST plugin window, run the setup by clicking Settings > enter your PostgreSQL credentials (the defaults are already filled in) > Create database.
+5). Setup: from the DYCAST plugin window, click Settings > enter your PostgreSQL credentials (the defaults are already filled in) > Create database.
 
 <br>
 
