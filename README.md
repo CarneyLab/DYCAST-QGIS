@@ -54,32 +54,18 @@ From the QGIS menu bar, click on Plugins > Dycast > Open DYCAST
   3. **No header row**: do not include column names in row 1 (the column labels shown below are for reference only).
 
   4. **Column layout**: use one of these two formats:
- 
-
-    Option A. 4-column latitude/longitude or X/Y format (most common):
-
-    | 1. Case ID | 2. Onset date | 3. Latitude or Y | 4. Longitude or X |
-    | :--- | :--- | :--- | :--- |
-    | `####` | `YYYY-MM-DD` | `##.######` | `-##.######` |
-
-    Option B. 3-column EWKB geometry format (Extended Well-Known Binary):
-
-    | 1. Case ID | 2. Onset date | 3. EWKB geometry hex |
-    | :--- | :--- | :--- |
-    | `####` | `YYYY-MM-DD` | `###############...` |
-
 
 * **Option A.** 4-column latitude/longitude or X/Y format (most common):
 
-  | 1. Case ID | 2. Onset date | 3. Latitude or Y | 4. Longitude or X |
+  | `1. Case ID` | 2. Onset date | 3. Latitude or Y | 4. Longitude or X |
   | :--- | :--- | :--- | :--- |
-  | `####` | `YYYY-MM-DD` | `##.######` | `-##.######` |
+  | #### | YYYY-MM-DD | ##.###### | -##.###### |
 
 * **Option B.** 3-column EWKB geometry format (Extended Well-Known Binary):
 
   | 1. Case ID | 2. Onset date | 3. EWKB geometry hex |
   | :--- | :--- | :--- |
-  | `####` | `YYYY-MM-DD` | `###############...` |
+  | #### | YYYY-MM-DD | ###############... |
 
 
 <br>
