@@ -25,6 +25,7 @@ import os
 import os.path
 import sys
 import platform
+import time 
 
 from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication
 from qgis.PyQt.QtGui import QIcon
@@ -34,36 +35,63 @@ from qgis.core import QgsApplication, Qgis, QgsTask
 from .util.configure_path import configure_path
 configure_path()
 
-
 import sys
-from dycast_qgis.services.logging_service import log_message
+from dycast_qgis.services.logging_service import log_message, log_exception
 
 log_message("sys.path:")
 for p in sys.path:
     log_message(p)
 log_message("PYTHONPATH:")
-log_message(os.environ['PYTHONPATH'])
+log_message(os.environ.get('PYTHONPATH', ''))
 log_message("PYTHONHOME:")
-log_message(os.environ['PYTHONHOME'])
+log_message(os.environ.get('PYTHONHOME', ''))
 
 # from dycast_qgis.util.remote_debugging import enable_remote_debugging
 # enable_remote_debugging()
 
 def install_dependencies():
+
     from dycast_qgis.services.dependency_service import DependencyService
     dependency_service = DependencyService()
     dependency_service.install_dependencies()
 
+    # from dycast_qgis.tasks import install_dependencies_task
+    
+    # task = QgsTask.fromFunction(
+    #         "Install Dycast Dependencies Task", install_dependencies_task.run, on_finished=install_dependencies_task.finished)
+
+    # task.taskCompleted.connect(lambda: log_message("Done installing dependencies"))
+    
+    # task_id = QgsApplication.taskManager().addTask(task)
+    # log_message("Running dependency installation task. Task ID: {task_id}".format(task_id=task_id))
+
+    # result = task.waitForFinished()
+    # log_message(f"No timeout occurred: {result}")
+    # while task.isActive():
+    #     log_message("Waiting for installation of dependencies")
+    #     time.sleep(2)
+    # i = 0
+    # while i < 10:
+    #     log_message(f"Is Active: {task.isActive()}")
+    #     log_message(f"Status: {task.TaskStatus()}")
+    #     time.sleep(2)
+    #     i = i + 1
+
+    log_message("Done waiting for installation of dependencies")
+        
 install_dependencies()
 
 from dycast_qgis.models.configuration import Configuration
+from dycast_qgis.models.risk_generation_parameters import RiskGenerationParameters
+from dycast_qgis.models.load_cases_parameters import LoadCasesParameters
 
 from dycast_qgis.services.configuration_service import ConfigurationService
 from dycast_qgis.services.database_service import DatabaseService
 from dycast_qgis.services.layer_service import LayerService
 
-from dycast_qgis.tasks import load_cases_task
 from dycast_qgis.resources import *
+from dycast_qgis.tasks.generate_risk_task import GenerateRiskTask
+from dycast_qgis.tasks import load_cases_task, initialize_layers_task, generate_risk_task
 from dycast_qgis.dycast_qgis_plugin_dialog import DycastQgisPluginDialog
 from dycast_qgis.settings_dialog import SettingsDialog
 
@@ -106,6 +134,7 @@ class DycastQgisPlugin:
 
         self.config_service = ConfigurationService()
         self.config = self.config_service.load_config()
+        self.risk_generation_parameters = self.config_service.load_risk_generation_parameters()
         self.database_service = DatabaseService(self.config)
         self.layer_service = LayerService(self.config)
 
@@ -219,7 +248,7 @@ class DycastQgisPlugin:
                 action)
             self.iface.removeToolBarIcon(action)
 
-    def select_input_file(self):
+    def on_select_input_file(self):
         file_path, filter_string = QFileDialog.getOpenFileName(
             parent=self.dlg,
             caption="Select input file...",
@@ -228,50 +257,133 @@ class DycastQgisPlugin:
         self.dlg.importCaseFileLineEdit.setText(file_path)
         return file_path
 
-    def import_input_file(self):
-        file_path = self.dlg.importCaseFileLineEdit.text()
-        log_message("Loading {file_path}".format(file_path=file_path), Qgis.Info)
+    def on_import_input_file(self):
+        try:
+            parameters = LoadCasesParameters(
+                self.dlg.sridOfCasesLineEdit.text(),
+                self.dlg.importCaseFileLineEdit.text())
+        except ValueError as ex:
+            self.dlg.importCaseFileResultLabel.setText(str(ex))
+            return
 
-        if file_path:
-            task = QgsTask.fromFunction(
-                "Load Dycast Cases Task", load_cases_task.run, on_finished=load_cases_task.finished, file_path=file_path)
+        log_message("Loading {file_path}".format(file_path=parameters.file_path), Qgis.Info)
 
-            task.taskCompleted.connect(
-                lambda: self.dlg.importCaseFileResultLabel.setText(task.returned_values))
-            task_id = QgsApplication.taskManager().addTask(task)
+        task = QgsTask.fromFunction(
+            "Load Dycast Cases Task", load_cases_task.run, on_finished=load_cases_task.finished, parameters=parameters)
 
-            self.dlg.importCaseFileResultLabel.setText(
-                "Running import task. Task ID: {task_id}".format(task_id=task_id))
-        else:
-            self.dlg.importCaseFileResultLabel.setText(
-                "Select an input file from your devise")
+        task.taskCompleted.connect(
+            lambda: self.dlg.importCaseFileResultLabel.setText(task.returned_values))
+        
+        task_id = QgsApplication.taskManager().addTask(task)
+
+        self.dlg.importCaseFileResultLabel.setText(
+            "Running import task. Task ID: {task_id}".format(task_id=task_id))
+
+    def on_save_risk_generation_parameters(self):
+        parameters = self.get_risk_generation_parameters_from_form()
+        self.config_service.persist_risk_generation_parameters(parameters)
+
+    def on_generate_risk(self):
+        try:
+            parameters = self.get_risk_generation_parameters_from_form()
+        except ValueError as ex:
+            self.dlg.generateRiskResultLabel.setText(str(ex))
+            return
+        
+        task = GenerateRiskTask('Generate that risk', parameters)
+
+        task.taskCompleted.connect(
+            lambda: self.dlg.generateRiskResultLabel.setText("Risk generation completed"))
+
+        task.taskCompleted.connect(
+            lambda: self.initialize_layers())
+
+        self.dlg.generateRiskResultLabel.setText("Generating risk...")
+        QgsApplication.taskManager().addTask(task)
+
+        # This log message is required, otherwise the task does nothing
+        log_message("Generating risk...")
+
+    def get_risk_generation_parameters_from_form(self, validate_parameters: bool = True):
+        return RiskGenerationParameters(
+            self.dlg.spatialDomainLineEdit.text(),
+            self.dlg.temporalDomainLineEdit.text(),
+            self.dlg.closeInSpaceLineEdit.text(),
+            self.dlg.closeInTimeLineEdit.text(),
+            self.dlg.caseThresholdLineEdit.text(),
+            self.dlg.startDateLineEdit.text(),
+            self.dlg.endDateLineEdit.text(),
+            self.dlg.sridOfExtentLineEdit.text(),
+            self.dlg.extentMinXLineEdit.text(),
+            self.dlg.extentMinYLineEdit.text(),
+            self.dlg.extentMaxXLineEdit.text(),
+            self.dlg.extentMaxYLineEdit.text(),
+            validate_parameters)
+
+    def initialize_risk_generation_parameters_fields(self):
+        log_message(str(self.risk_generation_parameters.__dict__))
+        self.dlg.spatialDomainLineEdit.setText(self.risk_generation_parameters.spatialDomain)
+        self.dlg.temporalDomainLineEdit.setText(self.risk_generation_parameters.temporalDomain)
+        self.dlg.closeInSpaceLineEdit.setText(self.risk_generation_parameters.closeInSpace)
+        self.dlg.closeInTimeLineEdit.setText(self.risk_generation_parameters.closeInTime)
+        self.dlg.caseThresholdLineEdit.setText(self.risk_generation_parameters.caseThreshold)
+        self.dlg.startDateLineEdit.setText(self.risk_generation_parameters.startDate)
+        self.dlg.endDateLineEdit.setText(self.risk_generation_parameters.endDate)
+        self.dlg.sridOfExtentLineEdit.setText(self.risk_generation_parameters.sridOfExtent)
+        self.dlg.extentMinXLineEdit.setText(self.risk_generation_parameters.extentMinX)
+        self.dlg.extentMinYLineEdit.setText(self.risk_generation_parameters.extentMinY)
+        self.dlg.extentMaxXLineEdit.setText(self.risk_generation_parameters.extentMaxX)
+        self.dlg.extentMaxYLineEdit.setText(self.risk_generation_parameters.extentMaxY)
+
+    def initialize_layers(self):
+        log_message("Starting initialize_layers task...", Qgis.Info)
+        task = QgsTask.fromFunction(
+            "Initialize Dycast Layers Task",
+            initialize_layers_task.run, 
+            on_finished=initialize_layers_task.finished, config=self.config)
+
+        task.taskCompleted.connect(
+            lambda: log_message(str(task.returned_values['success']) or "Error"))
+
+        QgsApplication.taskManager().addTask(task)
 
     def run(self):
         """Run method that performs all the real work"""
 
-        self.iface.openMessageLog()
+        try:
+            self.iface.openMessageLog()
 
-        # Create the dialog with elements (after translation) and keep reference
-        # Only create GUI ONCE in callback, so that it will only load when the plugin is started
-        if self.first_start == True:
-            self.first_start = False
-            self.dlg = DycastQgisPluginDialog()
-            self.settings_dialog = SettingsDialog(self.config, self.config_service, self.database_service, self.layer_service)
+            # Create the dialog with elements (after translation) and keep reference
+            # Only create GUI ONCE in callback, so that it will only load when the plugin is started
+            if self.first_start == True:
+                self.first_start = False
+                self.dlg = DycastQgisPluginDialog()
+                self.settings_dialog = SettingsDialog(self.config, self.config_service, self.database_service, self.layer_service)
 
-            self.dlg.importCaseFileBrowseButton.clicked.connect(
-                self.select_input_file)
-            self.dlg.importCaseFileStartButton.clicked.connect(
-                self.import_input_file)
+                self.dlg.settingsPushButton.clicked.connect(
+                    self.settings_dialog.show)
 
-            self.dlg.settingsPushButton.clicked.connect(
-                self.settings_dialog.show)
+                self.dlg.importCaseFileBrowseButton.clicked.connect(
+                    self.on_select_input_file)
+                self.dlg.importCaseFileStartButton.clicked.connect(
+                    self.on_import_input_file)
 
-        # show the dialog
-        self.dlg.show()
-        # Run the dialog event loop
-        result = self.dlg.exec_()
-        # See if OK was pressed
-        if result:
-            # Do something useful here - delete the line containing pass and
-            # substitute with your code.
-            pass
+                self.dlg.saveRiskGenerationParametersButton.clicked.connect(
+                    self.on_save_risk_generation_parameters)
+
+                self.dlg.riskGenerationPushButton.clicked.connect(
+                    self.on_generate_risk)
+
+                self.initialize_risk_generation_parameters_fields()
+
+            # show the dialog
+            self.dlg.show()
+            # Run the dialog event loop
+            result = self.dlg.exec_()
+            # See if OK was pressed
+            if result:
+                # Do something useful here - delete the line containing pass and
+                # substitute with your code.
+                pass
+        except Exception as ex:
+            log_exception(ex)
