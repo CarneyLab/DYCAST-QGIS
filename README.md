@@ -71,13 +71,13 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 * For **dengue**, first run Set 1 (min; per Carney 2010; in review). If no or low risk is detected, run Set 2 (max). (for other parameters, publications, and test data: https://github.com/CarneyLab/DYCAST)
 
 
-| Parameter | Set 1 (min) | Set 2 (max) |
-| :--- | :--- | :--- |
-| **Spatial domain** | 600 meters | 800 meters |
-| **Temporal domain** | 28 days | 28 days |
-| **Close in space** | 100 meters | 200 meters |
-| **Close in time** | 4 days | 4 days |
-| **Case threshold** | 10 | 5 |
+  | Parameter | Set 1 (min) | Set 2 (max) |
+  | :--- | :--- | :--- |
+  | **Spatial domain** | 600 meters | 800 meters |
+  | **Temporal domain** | 28 days | 28 days |
+  | **Close in space** | 100 meters | 200 meters |
+  | **Close in time** | 4 days | 4 days |
+  | **Case threshold** | 10 | 5 |
 
 <br>
 
