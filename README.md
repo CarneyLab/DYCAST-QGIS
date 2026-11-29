@@ -70,7 +70,7 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 
 <br>
 
-* For **dengue**, first run Set 1 (min; per Carney 2010; in review). If no or low risk is detected, run Set 2 (max). (for other parameters, publications, and test data: https://github.com/CarneyLab/DYCAST)
+* For **dengue**, first run Set 1 (min; per Carney 2010; in review). If no risk is detected, run Set 2 (max). (for other parameters, publications, and test data: https://github.com/CarneyLab/DYCAST)
 
   | Parameter | Set 1 (min) | Set 2 (max) |
   | :--- | :--- | :--- |
