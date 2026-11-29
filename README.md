@@ -55,13 +55,13 @@ From the QGIS menu bar, click on Plugins > Dycast > Open DYCAST
 
   4. **Column layout**: use one of these two formats:
 
-* **Option A.** 4-column latitude/longitude or X/Y format (most common):
+  **Option A.** 4-column latitude/longitude or X/Y format (most common):
 
-  | `1. Case ID` | 2. Onset date | 3. Latitude or Y | 4. Longitude or X |
+  | 1. Case ID` | 2. Onset date | 3. Latitude or Y | 4. Longitude or X |
   | :--- | :--- | :--- | :--- |
   | #### | YYYY-MM-DD | ##.###### | -##.###### |
 
-* **Option B.** 3-column EWKB geometry format (Extended Well-Known Binary):
+  **Option B.** 3-column EWKB geometry format (Extended Well-Known Binary):
 
   | 1. Case ID | 2. Onset date | 3. EWKB geometry hex |
   | :--- | :--- | :--- |
@@ -75,7 +75,7 @@ From the QGIS menu bar, click on Plugins > Dycast > Open DYCAST
 * For **dengue**, first run Set 1 (min; per Carney 2010; in review). If no or low risk is detected, run Set 2 (max). (for other parameters, publications, and test data: https://github.com/CarneyLab/DYCAST)
 
 
-| Parameter | Set 1 (min) | Set 2 (max) |
+  | Parameter | Set 1 (min) | Set 2 (max) |
 | :--- | :--- | :--- |
 | **Spatial domain** | 600 meters | 800 meters |
 | **Temporal domain** | 28 days | 28 days |
