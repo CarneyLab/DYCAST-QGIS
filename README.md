@@ -81,22 +81,6 @@ From the QGIS menu bar, click on Plugins > Dycast > Open DYCAST
   | :--- | :--- | :--- |
   | `####` | `YYYY-MM-DD` | `###############...` |
 
-<img width="468" height="373" alt="image" src="https://github.com/user-attachments/assets/e67ff8d7-efff-4a5c-9e2e-26bc5b45486f" />
-
-
-    Option A. 4-column latitude/longitude or X/Y format (most common):
-
-    ```text
-    1. case ID    2. onset date    3. latitude or Y    4. longitude or X
-    ####          YYYY-MM-DD       ##.######           -##.######
-    ```
-
-    Option B. 3-column EWKB geometry format (Extended Well-Known Binary):
-
-    ```text
-    1. case ID    2. onset date    3. ewkb_geometry_hex
-    ####          YYYY-MM-DD       ###############...
-    ```
 
 <br>
 
