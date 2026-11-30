@@ -103,7 +103,8 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 <br>
 
 ## Beta version 
-The DYCAST QGIS plugin is a work-in-progress and not a finished product. Some pointers for current concern and future development efforts:
-  - Several packages are outdated and require security updates (in particular SQL Alchemy)
+This DYCAST QGIS plugin is a work-in-progress and not a finished product. Future development efforts:
+  - GUI updates
+  - Updating for more recent versions of QGIS; several packages are outdated and require security updates (in particular SQL Alchemy)
   - This plugin contains a copy of the [DYCAST app](https://github.com/CarneyLab/DYCAST) itself and is therefore not automatically updated when a new release of DYCAST arrives. 
   
