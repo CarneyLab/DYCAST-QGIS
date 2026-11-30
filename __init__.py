@@ -24,19 +24,16 @@
 """
 import os
 import sys
-import importlib.util
+import types
 
 # Allow QGIS to load the plugin regardless of the extracted folder name (e.g., DYCAST-QGIS-master)
-_plugin_dir = os.path.dirname(__file__)
+_plugin_dir = os.path.dirname(os.path.abspath(__file__))
 if os.path.basename(_plugin_dir) != "dycast_qgis" and "dycast_qgis" not in sys.modules:
-    _spec = importlib.util.spec_from_file_location(
-        "dycast_qgis",
-        os.path.join(_plugin_dir, "__init__.py"),
-        submodule_search_locations=[_plugin_dir],
-    )
-    _mod = importlib.util.module_from_spec(_spec)
-    sys.modules["dycast_qgis"] = _mod
-    _spec.loader.exec_module(_mod)
+    _pkg = types.ModuleType("dycast_qgis")
+    _pkg.__file__ = os.path.join(_plugin_dir, "__init__.py")
+    _pkg.__path__ = [_plugin_dir]
+    _pkg.__package__ = "dycast_qgis"
+    sys.modules["dycast_qgis"] = _pkg
 
 
 # noinspection PyPep8Naming
@@ -46,6 +43,6 @@ def classFactory(iface):  # pylint: disable=invalid-name
     :param iface: A QGIS interface instance.
     :type iface: QgsInterface
     """
-    #
     from .dycast_qgis_plugin import DycastQgisPlugin
     return DycastQgisPlugin(iface)
+
