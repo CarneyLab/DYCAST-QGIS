@@ -24,7 +24,12 @@
 """
 import os
 import sys
+import time
 import types
+
+# Windows Python 3.8+ compatibility for SQLAlchemy 1.2 (time.clock was removed)
+if not hasattr(time, "clock"):
+    time.clock = time.perf_counter
 
 # Allow QGIS to load the plugin regardless of the extracted folder name (e.g., DYCAST-QGIS-master)
 _plugin_dir = os.path.dirname(os.path.abspath(__file__))
@@ -45,4 +50,5 @@ def classFactory(iface):  # pylint: disable=invalid-name
     """
     from .dycast_qgis_plugin import DycastQgisPlugin
     return DycastQgisPlugin(iface)
+
 
