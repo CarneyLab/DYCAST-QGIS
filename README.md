@@ -10,9 +10,9 @@
 
 * **Mac:** download **Postgres.app** bundled with **PostgreSQL / PostGIS**: https://postgresapp.com/downloads.html
 * **Windows:** download the **PostgreSQL** installer: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads (see also https://www.postgresql.org/download/)
-  * During installation, set the `postgres` superuser password to `postgres` to match DYCAST's defaults (or enter your custom password later under **DYCAST > Settings**), and keep **pgAdmin** and **Stack Builder** checked.
-  * When Stack Builder opens: expand **Spatial Extensions** > check the **PostGIS** bundle > install using the default selections (leave Create spatial database unchecked).
-* **Legacy compatibility:** for archived versions, the plugin supports at least PostgreSQL 9.6 and PostGIS 2.3–3.0.1 (https://postgis.net/install, http://download.osgeo.org/postgis/windows/pg96/archive/).
+  * During installation, set the postgres superuser password to `postgres` to match DYCAST's defaults (or enter your custom password later under **DYCAST > Settings**), and keep **pgAdmin** and **Stack Builder** checked.
+  * When Stack Builder opens: expand **Spatial Extensions** > check the **PostGIS** bundle > install using the default selections (leave Create spatial database unchecked)
+* **Legacy compatibility:** for archived versions, the plugin supports at least PostgreSQL 9.6 and PostGIS 2.3 (https://postgis.net/install, http://download.osgeo.org/postgis/windows/pg96/archive/)
 
 <br>
 
