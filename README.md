@@ -83,7 +83,7 @@ https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html
 
 <br>
 
-* **Spatial extents — Example: Tampa, FL (Hillsborough County):**
+* **Spatial extents**: *example: Tampa, FL (Hillsborough County):*
 
   | Parameter | Value |
   | :--- | :--- |
