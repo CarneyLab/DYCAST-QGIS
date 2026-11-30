@@ -16,7 +16,7 @@
 
 <br>
 
-2). Install **QGIS**, the open-source cross-platform GIS software. Note that this must be **version 3.22 or earlier on Mac** (`qgis_ltr_final-3_22_*.dmg`) or **version 3.28 or earlier on Windows** (`QGIS-OSGeo4W-3.28.15-1.msi`); versions 3.34+ and 4.x bundle Python 3.12 and are not compatible.
+2). Install **QGIS**, the open-source cross-platform GIS software. Note that this must be **version 3.22 or earlier on Mac** (`qgis_ltr_final-3_22_*.dmg`) or **version 3.28 or earlier on Windows** (`QGIS-OSGeo4W-3.28.15-1.msi`); versions 3.34+ and 4.x bundle Python 3.12 and are not compatible. https://qgis.org/downloads-list
 
 <br>
 
