@@ -6,7 +6,7 @@
 
 ## Installation steps
 
-1). Install **PostgreSQL** and **PostGIS**
+1. Install **PostgreSQL** and **PostGIS**
 
 * **Mac:** download **Postgres.app** bundled with **PostgreSQL / PostGIS**: https://postgresapp.com/downloads.html
 * **Windows:** download the **PostgreSQL** installer: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads (see also https://www.postgresql.org/download/)
@@ -16,11 +16,11 @@
 
 <br>
 
-2). Install **QGIS**, the open-source cross-platform GIS software. Note that this must be **version 3.22 or earlier on Mac** (`qgis_ltr_final-3_22_*.dmg`) or **version 3.28 or earlier on Windows** (`QGIS-OSGeo4W-3.28.15-1.msi`); versions 3.34+ and 4.x bundle Python 3.12 and are not compatible. https://qgis.org/downloads-list
+2. Install **QGIS**, the open-source cross-platform GIS software. Note that this must be **version 3.22 or earlier on Mac** (`qgis_ltr_final-3_22_*.dmg`) or **version 3.28 or earlier on Windows** (`QGIS-OSGeo4W-3.28.*-1.msi`); versions 3.34+ bundle Python 3.12 and are not compatible. https://qgis.org/downloads-list
 
 <br>
 
-3). Install the **DYCAST plugin**
+3. Install the **DYCAST plugin**
 
 * Download `dycast_qgis.zip` from the main page of this repository (above, via the green **Code button > Download ZIP**)
 * Open QGIS > Plugins menu > Manage and Install Plugins... > Install from ZIP > select the plugin `.zip` file. For troubleshooting, QGIS extracts plugins into the active profile's `plugins` folder:
@@ -29,15 +29,15 @@
 
 <br>
 
-4). Run the plugin: from the QGIS menu bar, click on Plugins > Dycast > Open DYCAST  
+4. Run the plugin: from the QGIS menu bar, click on Plugins > Dycast > Open DYCAST  
 
 <br>
 
-5). Setup: from the DYCAST plugin window, click Settings > enter your PostgreSQL credentials (the defaults are already filled in) > Create database.
+5. Setup: from the DYCAST plugin window, click Settings > enter your PostgreSQL credentials (the defaults are already filled in) > Create database.
 
 <br>
 
-6). **Import cases**: enter the SRID of your geocoded cases, select the .tsv file, click **Import** and wait until operation successfully completes.
+6. **Import cases**: enter the SRID of your geocoded cases, select the .tsv file, click **Import** and wait until operation successfully completes.
 
 * **Geocoding prerequisite**: street addresses must first be **geocoded** in QGIS or a geocoding service before importing.
 
@@ -45,13 +45,13 @@
 
 * **Case data format requirements:**
 
-  1. File extension: must end in **.tsv** (tab-separated values). If your spreadsheet is in another format (.xlsx, .csv, Google Sheets), export via **Save As > Tab-delimited Text (.txt)**, then manually rename the file extension from .txt to **.tsv**.
+  i. File extension: must end in **.tsv** (tab-separated values). If your spreadsheet is in another format (.xlsx, .csv, Google Sheets), export via **Save As > Tab-delimited Text (.txt)**, then manually rename the file extension from .txt to **.tsv**.
 
-  2. **Delimiter**: columns must be separated by single tabs (\t), not commas or spaces.
+  ii. **Delimiter**: columns must be separated by single tabs (\t), not commas or spaces.
 
-  3. **No header row**: do not include column names in row 1 (the column labels shown below are for reference only).
+  iii. **No header row**: do not include column names in row 1 (the column labels shown below are for reference only).
 
-  4. **Column layout**: use one of these two formats:
+  iv. **Column layout**: use one of these two formats:
 
   **Option A.** 4-column latitude/longitude or X/Y format (most common):
 
@@ -69,7 +69,7 @@
 <br>
 <br>
 
-7). **Parameters**: enter the model parameters and spatial extents, then click **Generate** and wait until risk generation successfully completes.
+7. **Parameters**: enter the model parameters and spatial extents, then click **Generate** and wait until risk generation successfully completes.
 
 <br>
 
@@ -99,7 +99,7 @@
 
 <br>
 
-8). View results in QGIS. Reorder layers and modify marker symbologies as necessary (e.g., risk as abutting red squares).
+8. View results in QGIS. Reorder layers and modify marker symbologies as necessary (e.g., risk as abutting red squares).
 
 
 <br>
