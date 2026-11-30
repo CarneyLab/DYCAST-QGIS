@@ -8,11 +8,11 @@
 
 1). Install **PostgreSQL** and **PostGIS**
 
-* **Mac:** Download **Postgres.app** bundled with **PostgreSQL / PostGIS**: https://postgresapp.com/downloads.html
-* **Windows:** Download the **PostgreSQL** installer: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads (see also https://www.postgresql.org/download/)
+* **Mac:** download **Postgres.app** bundled with **PostgreSQL / PostGIS**: https://postgresapp.com/downloads.html
+* **Windows:** download the **PostgreSQL** installer: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads (see also https://www.postgresql.org/download/)
   * During installation, set the `postgres` superuser password to `postgres` to match DYCAST's defaults (or enter your custom password later under **DYCAST > Settings**), and keep **pgAdmin** and **Stack Builder** checked.
-   * When **Stack Builder** opens: expand **Spatial Extensions** > check the **PostGIS** bundle > install using the default selections (leave **Create spatial database** unchecked).
-* **Legacy compatibility:** For archived versions, the plugin supports at least PostgreSQL 9.6 and PostGIS 2.3–3.0.1 (https://postgis.net/install, http://download.osgeo.org/postgis/windows/pg96/archive/).
+  * When **Stack Builder** opens: expand **Spatial Extensions** > check the **PostGIS** bundle > install using the default selections (leave **Create spatial database** unchecked).
+* **Legacy compatibility:** for archived versions, the plugin supports at least PostgreSQL 9.6 and PostGIS 2.3–3.0.1 (https://postgis.net/install, http://download.osgeo.org/postgis/windows/pg96/archive/).
 
 <br>
 
@@ -21,8 +21,8 @@
 <br>
 
 3). Install the **DYCAST plugin**. From the main screen of QGIS, click Plugins > Manage and Install Plugins... > Install from ZIP > select the plugin .zip file. For troubleshooting, here are the plugins folders of QGIS (this is where the above zip will be automatically unzipped):  
-* Mac: /home/<your username> /.local/share/QGIS/QGIS3/profiles/default/python/plugins
-* Windows: C:\Users\<your username>\AppData\Roaming\QGIS\QGIS3\profiles\default\python\plugins
+* **Mac:** /home/<your username> /.local/share/QGIS/QGIS3/profiles/default/python/plugins
+* **Windows:** C:\Users\<your username>\AppData\Roaming\QGIS\QGIS3\profiles\default\python\plugins
 https://docs.qgis.org/3.16/en/docs/user_manual/plugins/plugins.html  
 
 <br>
