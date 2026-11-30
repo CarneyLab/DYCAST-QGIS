@@ -8,11 +8,16 @@
 
 1). Install **PostgreSQL** and **PostGIS**
 
-* For **Mac**, you can download the **Postgres.app** bundled with **PostgreSQL / PostGIS** : https://postgresapp.com/downloads.html. Otherwise:
-* Plugin supports at least PostgreSQL 9.6: https://www.postgresql.org/download/
-* Plugin supports at least PostGIS 2.3*-3.01: http://postgis.net/install/, http://download.osgeo.org/postgis/windows/pg96/archive/
+* **Mac**, you can download the **Postgres.app** bundled with **PostgreSQL / PostGIS** : https://postgresapp.com/downloads.html
+* **Windows**, you can download the **Postgres** installer: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads (see also https://www.postgresql.org/download/)
+  During installation, include **pgAdmin** and **Stack Builder**. When the latter opens: expand **Spatial Extensions** > check the **PostGIS** bundle > install it using the default selections.
+* For archived versions, plugin supports at least PostgreSQL 9.6 and PostGIS 2.3-3.01 (http://postgis.net/install/, http://download.osgeo.org/postgis/windows/pg96/archive/)
 
-  (*Note: if PostGIS 2.3 yields <i>"ERROR: could not load library "C:/Program Files/PostgreSQL/9.6/lib/rtpostgis-2.3.dll": The specified module could not be found"</i>, then copy-paste files "libeay32.dll" and "ssleay32.dll" from the folder "bin/postgisgui" to "bin")
+   * **Mac:** Download **Postgres.app** bundled with **PostgreSQL / PostGIS**: https://postgresapp.com/downloads.html
+   * **Windows:** Download the **PostgreSQL** installer: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads (see also https://www.postgresql.org/download/)
+     * During installation, set the `postgres` superuser password to `postgres` to match DYCAST's defaults (or enter your custom password later under **DYCAST > Settings**), and keep **pgAdmin** and **Stack Builder** checked.
+     * When **Stack Builder** opens: expand **Spatial Extensions** > check the **PostGIS** bundle > install using the default selections (leave **Create spatial database** unchecked).
+   * **Legacy compatibility:** For archived versions, the plugin supports at least PostgreSQL 9.6 and PostGIS 2.3–3.0.1 (https://postgis.net, https://osgeo.org).
 
 <br>
 
