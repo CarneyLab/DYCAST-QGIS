@@ -22,7 +22,7 @@
 
 3). Install the **DYCAST plugin**
 
-* From the main page of this repository (above), click the green **Code button > Download ZIP**
+* Go to [**Releases**](https://github.com/CarneyLab/DYCAST-QGIS/releases) and download the latest `dycast_qgis.zip`
 * Open QGIS > Plugins menu > Manage and Install Plugins... > Install from ZIP > select the plugin `.zip` file > click Install Plugin. For troubleshooting, QGIS extracts plugins into the active profile's `plugins` folder:
      * **Mac:** `~/Library/Application Support/QGIS/QGIS3/profiles/default/python/plugins`
      * **Windows:** `C:\Users\<your username>\AppData\Roaming\QGIS\QGIS3\profiles\default\python\plugins`
