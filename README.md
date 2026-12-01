@@ -41,7 +41,7 @@
 
 * **Geocoding prerequisite**: street addresses must first be **geocoded** in QGIS or a geocoding service before importing.
 
-* SRID: Spatial Reference System Identifier (defines the coordinate system and map projection). Use **4326** (WGS 84) for standard GPS latitude/longitude geocoded data.
+* SRID: Spatial Reference System Identifier (defines the coordinate system and map projection). Use **4326** (WGS 84) for standard GPS latitude/longitude geocoded data (or **3857** for EWKB, below).
 
 * **Case data format requirements:**
 
@@ -49,21 +49,21 @@
 
   ii. **Delimiter**: columns must be separated by single tabs (\t), not commas or spaces.
 
-  iii. **No header row**: do not include column names in row 1 (the column labels shown below are for reference only).
+  iii. **Header row**: include column names in row 1, which the plugin's importer will skip.
 
   iv. **Column layout**: use one of these two formats:
 
   **Option A.** 4-column latitude/longitude or X/Y format (most common):
 
-  | 1. Case ID | 2. Onset date | 3. Latitude or Y | 4. Longitude or X |
+  | case_id | onset_date | longitude | latitude |
   | :--- | :--- | :--- | :--- |
-  | #### | YYYY-MM-DD | ##.###### | -##.###### |
+  | 494 | 2026-11-30 | -82.420263 | 28.057541 |
 
   **Option B.** 3-column EWKB geometry format (Extended Well-Known Binary):
 
-  | 1. Case ID | 2. Onset date | 3. EWKB geometry hex |
+  | case_id | onset_date | EWKB_geometry |
   | :--- | :--- | :--- |
-  | #### | YYYY-MM-DD | ###############... |
+  | 494 | 2026-11-30 | 0101000020110F00002BA3A9B6F87F61C1860F832AD3D74841 |
 
 
 <br>
