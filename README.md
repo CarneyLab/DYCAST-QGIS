@@ -39,7 +39,7 @@
 
 6). **Import cases**: enter the SRID of your geocoded cases, select the .tsv file, click **Import** and wait until operation successfully completes.
 
-* **Geocoding prerequisite**: street addresses must first be **geocoded** in QGIS or a geocoding service before importing.
+* **Geocoding prerequisite**: street addresses must first be geocoded in QGIS or a geocoding service before importing.
 
 * SRID: Spatial Reference System Identifier (defines the coordinate system and map projection). Use **4326** (WGS 84) for standard GPS latitude/longitude geocoded data (or **3857** for EWKB, below).
 
@@ -53,13 +53,13 @@
 
   iv. **Column layout**: use one of these two formats:
 
-  **Option A.** 4-column latitude/longitude or X/Y format (most common):
+  **Option A.** 4-column longitude (X) and latitude (Y):
 
   | case_id | onset_date | longitude | latitude |
   | :--- | :--- | :--- | :--- |
   | 494 | 2026-11-30 | -82.420263 | 28.057541 |
 
-  **Option B.** 3-column EWKB geometry format (Extended Well-Known Binary):
+  **Option B.** 3-column EWKB geometry (Extended Well-Known Binary):
 
   | case_id | onset_date | EWKB_geometry |
   | :--- | :--- | :--- |
