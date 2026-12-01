@@ -90,7 +90,7 @@
   | Parameter | Value |
   | :--- | :--- |
   | **SRID of extent** | 3857 (differs from above; aligns with OpenStreetMap in QGIS) |
-  | **Extent West** | -9200556 |
+  | **Extent West** | -9200756 |
   | **Extent North** | 3271687 |
   | **Extent East** | -9133764 |
   | **Extent South** | 3203661 |
